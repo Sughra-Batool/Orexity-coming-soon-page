@@ -818,6 +818,22 @@
   </div>
   <div id="contactSuccessMessage" class="hidden" role="status" aria-live="polite"></div>
 </div>
-
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // 1. Check if the URL contains ?open=investor
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    if (urlParams.get('open') === 'investor') {
+      // 2. Wait a fraction of a second for index-forms.js to initialize its click listeners
+      setTimeout(function() {
+        // 3. Find the existing hidden button on index.html and click it
+        const investorBtn = document.querySelector('a[data-open-form="investor"]');
+        if (investorBtn) {
+          investorBtn.click();
+        }
+      }, 150); 
+    }
+  });
+</script>
 </body>
 </html>
