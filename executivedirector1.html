@@ -21,9 +21,9 @@
       </a>
       <div class="nav-right">
         <nav class="nav" id="main-nav" aria-label="Main navigation">
-          <a href="/" data-section="advisory" class="nav-text">Investment Advisory</a>
-          <a href="/" data-section="technical" class="nav-text">Technical Intelligence</a>
-          <a href="/" data-section="projects" class="nav-text">Projects Portfolio</a>
+          <a href="/?section=advisory" class="nav-text">Investment Advisory</a>
+          <a href="/?section=technical" class="nav-text">Technical Intelligence</a>
+          <a href="/?section=projects" class="nav-text">Projects Portfolio</a>
         </nav>
         <a href="/?open=investor" data-investor-link class="btn btn-primary header-cta">Discuss an Opportunity</a>
       </div>
@@ -233,11 +233,6 @@
   document.querySelectorAll('[data-investor-link]').forEach(function (a) {
     a.addEventListener('click', function () {
       sessionStorage.setItem('openInvestor', '1');
-    });
-  });
-  document.querySelectorAll('[data-section]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      sessionStorage.setItem('openSection', a.getAttribute('data-section'));
     });
   });
 </script>

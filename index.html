@@ -828,5 +828,23 @@
   </div>
   <div id="contactSuccessMessage" class="hidden" role="status" aria-live="polite"></div>
 </div>
+<script>
+  (function () {
+    var section = new URLSearchParams(location.search).get('section');
+    if (!section) return;
+    window.addEventListener('load', function () {
+      // Short delay so this runs after script.js scrolls to the top
+      setTimeout(function () {
+        var target = document.getElementById(section);
+        if (!target) return;
+        history.replaceState(null, '', '/' + section);
+        window.scrollTo({
+          top: target.getBoundingClientRect().top + window.pageYOffset - 70,
+          behavior: 'instant'
+        });
+      }, 0);
+    });
+  })();
+</script>
 </body>
 </html>
