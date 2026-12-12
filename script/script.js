@@ -24,9 +24,6 @@ window.addEventListener('load', function () {
 });
 
 /* ──────────────────────────────────────────────────────────────
-   2. SMOOTH SCROLL + ACTIVE NAV HIGHLIGHT
-   ────────────────────────────────────────────────────────────── */
-/* ──────────────────────────────────────────────────────────────
    2. SMOOTH SCROLL + ACTIVE NAV HIGHLIGHT + URL UPDATING
    ────────────────────────────────────────────────────────────── */
 (function initNavigation() {
