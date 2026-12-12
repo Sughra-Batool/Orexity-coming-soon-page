@@ -515,4 +515,11 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
   }
+
+    /* ── 3.9 Open investor form from ?open=investor ───────────── */
+  if (new URLSearchParams(window.location.search).get('open') === 'investor') {
+    openInvestorForm();
+    document.documentElement.classList.remove('open-investor');
+    window.history.replaceState(null, '', '/investor-platform');
+  }
 });

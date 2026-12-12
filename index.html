@@ -9,7 +9,14 @@
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-
+<script>
+  if (new URLSearchParams(location.search).get('open') === 'investor') {
+    document.documentElement.classList.add('open-investor');
+  }
+</script>
+<style>
+  .open-investor #main-content { display: none; }
+</style>
 <title>OREXITY | Mineral Investment &amp; Advisory – Pakistan Gateway</title>
 <meta name="description" content="Mineral investment advisory, due diligence, and technical intelligence for international investors in Pakistan's Gilgit-Baltistan region." />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -105,7 +112,7 @@
 
 <link rel="stylesheet" href="css/style.css">
 <script src="script/script.js" defer></script>
-<script src="script/index-forms.js?v=2" defer></script>
+<script src="script/index-forms.js?v=3" defer></script>
 <!-- Email Validation Dependencies -->
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
@@ -818,24 +825,5 @@
   </div>
   <div id="contactSuccessMessage" class="hidden" role="status" aria-live="polite"></div>
 </div>
-<script>
-  window.addEventListener('load', function() {
-    // 1. Check if the URL has ?open=investor
-    const urlParams = new URLSearchParams(window.location.search);
-    
-    if (urlParams.get('open') === 'investor') {
-      const investorBtn = document.querySelector('a[data-open-form="investor"]');
-      
-      if (investorBtn) {
-        // 2. Temporarily change the href and remove data-path so script.js ignores this click
-        investorBtn.setAttribute('href', 'javascript:void(0);');
-        investorBtn.removeAttribute('data-path');
-        
-        // 3. Click the button so index-forms.js opens the form
-        investorBtn.click();
-      }
-    }
-  });
-</script>
 </body>
 </html>
