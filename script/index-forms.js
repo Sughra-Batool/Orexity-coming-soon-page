@@ -516,8 +516,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-    /* ── 3.9 Open investor form from ?open=investor ───────────── */
-  if (new URLSearchParams(window.location.search).get('open') === 'investor') {
+      /* ── 3.9 Open investor form on arrival ───────────── */
+  if (window.openInvestor) {
     openInvestorForm();
     document.documentElement.classList.remove('open-investor');
     window.history.replaceState(null, '', '/investor-platform');

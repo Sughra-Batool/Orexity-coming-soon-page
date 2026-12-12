@@ -25,7 +25,7 @@
           <a href="#technical" data-path="/technical" class="nav-text">Technical Intelligence</a>
           <a href="#projects" data-path="/projects" class="nav-text">Projects Portfolio</a>
         </nav>
-        <a href="index.html?open=investor" class="btn btn-primary header-cta">Discuss an Opportunity</a>
+        <a href="/?open=investor" data-investor-link class="btn btn-primary header-cta">Discuss an Opportunity</a>
       </div>
     </div>
     <button class="burger-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
@@ -44,7 +44,7 @@
           <p class="role">Executive Director, OREXITY</p>
           <p class="lead">Economic geologist working across mineral exploration, ore-deposit research and project leadership.</p>
           <div class="actions">
-            <a href="index.html?open=investor" class="btn solid">Discuss an Opportunity</a>
+            <a href="/?open=investor" data-investor-link class="btn solid">Discuss an Opportunity</a>
             <a class="btn" href="#ox-publications"data-path="/publications">View Publications</a>
           </div>
         </div>
@@ -222,12 +222,19 @@
         <h2>Evaluating a mineral opportunity?</h2>
         <p>Begin with a confidential enquiry to the OREXITY team.</p>
         <div class="actions">
-            <a href="index.html?open=investor" class="btn solid">Discuss an Opportunity</a>
+            <a href="/?open=investor" data-investor-link class="btn solid">Discuss an Opportunity</a>
             <a class="btn" href="mailto:info@orexity.com">Email: info@orexity.com</a>
         </div>
       </div>
     </section>
 
   </div>
+  <script>
+  document.querySelectorAll('[data-investor-link]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      sessionStorage.setItem('openInvestor', '1');
+    });
+  });
+</script>
 </body>
 </html>

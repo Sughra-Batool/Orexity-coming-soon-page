@@ -10,9 +10,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <script>
-  if (new URLSearchParams(location.search).get('open') === 'investor') {
-    document.documentElement.classList.add('open-investor');
+  window.openInvestor = new URLSearchParams(location.search).get('open') === 'investor';
+  if (sessionStorage.getItem('openInvestor')) {
+    window.openInvestor = true;
+    sessionStorage.removeItem('openInvestor');
   }
+  if (window.openInvestor) document.documentElement.classList.add('open-investor');
 </script>
 <style>
   .open-investor #main-content { display: none; }
@@ -112,7 +115,7 @@
 
 <link rel="stylesheet" href="css/style.css">
 <script src="script/script.js" defer></script>
-<script src="script/index-forms.js?v=3" defer></script>
+<script src="script/index-forms.js?v=4" defer></script>
 <!-- Email Validation Dependencies -->
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
