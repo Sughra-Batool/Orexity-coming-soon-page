@@ -16,11 +16,33 @@ if (redirectPath) {
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
-if (window.location.hash) {
-  history.replaceState(null, '', window.location.pathname);
-}
+
 window.addEventListener('load', function () {
-  window.scrollTo(0, 0);
+  // 1. Check if we have a scrollTo parameter in the URL
+  var urlParams = new URLSearchParams(window.location.search);
+  var scrollTargetId = urlParams.get('scrollTo');
+
+  if (scrollTargetId) {
+    var target = document.getElementById(scrollTargetId);
+    
+    if (target) {
+      // 2. Calculate position and scroll to the section
+      var headerOffset = 70;
+      var elementPosition = target.getBoundingClientRect().top;
+      var offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      
+      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+
+      // 3. CLEAN THE URL: Remove the ?scrollTo=... without reloading the page
+      window.history.replaceState({}, document.title, window.location.pathname);
+    } else {
+      // Fallback: If section not found, go to top
+      window.scrollTo(0, 0);
+    }
+  } else {
+    // Standard page load (no parameter), go to top
+    window.scrollTo(0, 0);
+  }
 });
 
 /* ──────────────────────────────────────────────────────────────
